@@ -1,0 +1,429 @@
+@use './shared';
+
+.primary {
+    min-height: 46px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font-size: 15px;
+    padding: 0 20px;
+}
+
+.primary:hover {
+    background: #1249d6;
+    color: white;
+}
+
+.primary span {
+    font-size: 12px;
+    color: #d6e3ff;
+    border-left: 1px solid #ffffff66;
+    padding-left: 11px;
+    margin-left: 2px;
+}
+
+.bill div {
+    display: flex;
+    align-items: center;
+}
+
+.bill div {
+    justify-content: space-between;
+}
+
+.pill {
+    @include shared.pill;
+}
+
+.pill::before {
+    @include shared.pill-marker;
+}
+
+.payment {
+    color: #a15a04;
+    background: #fff4db;
+}
+
+.payment::before {
+    background: #ef990b;
+}
+
+.card {
+    @include shared.card;
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 22px;
+}
+
+.progress {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse 55% 98% at 89% 23%, #dfeaff, transparent), white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 32px 26px;
+}
+
+.progress::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #6ba2ff25 1px, transparent 1px),
+    linear-gradient(#6ba2ff25 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse 47% 77% at 90% 20%, #000, transparent);
+}
+
+.intro {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    min-height: 138px;
+    gap: 10px;
+}
+
+.intro h2 {
+    font-size: 25px;
+    letter-spacing: -.65px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    max-width: 420px;
+    color: #53627a;
+    line-height: 1.6;
+    font-size: 16px;
+    text-wrap: pretty;
+}
+
+.intro b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.intro img {
+    width: 34%;
+    height: auto;
+    margin: -11px 1% 0 0;
+    filter: drop-shadow(0 10px 7px #365a921c);
+}
+
+.approve {
+    min-height: 40px;
+    margin: 12px 0;
+}
+
+.steps {
+    display: flex;
+    list-style: none;
+    justify-content: space-between;
+    padding: 0;
+    margin-top: 12px;
+}
+
+.steps li {
+    position: relative;
+    text-align: center;
+    color: #687891;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.steps li:not(:last-child) {
+    flex: 1;
+    text-align: left;
+}
+
+.steps li span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #d6deeb;
+    margin: 0 auto 9px;
+}
+
+.steps li:not(:last-child) span {
+    margin-left: 0;
+}
+
+.steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #dce3ef;
+    top: 10px;
+    left: 22px;
+    right: 0;
+}
+
+.steps li:nth-child(3)::after {
+    right: -26px;
+}
+
+.steps li.done::after {
+    background: var(--blue);
+}
+
+.steps li.done span {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+.steps li.done {
+    color: var(--ink);
+}
+
+.steps svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 3;
+}
+
+.steps li.now {
+    color: var(--blue);
+    font-weight: 650;
+}
+
+.steps li.now span {
+    border: 6px solid var(--blue);
+    box-shadow: 0 0 0 5px #e6efff;
+}
+
+.bill {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.bill h2 {
+    font-size: 17px;
+    letter-spacing: -.25px;
+    font-weight: 600;
+}
+
+.amount {
+    display: block;
+    font-size: 36px;
+    letter-spacing: -1.1px;
+    line-height: 1.25;
+    margin: 9px 0 5px;
+}
+
+.bill p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.bill a {
+    margin-top: auto;
+}
+
+@media (max-width: 1150px) {
+    .overview {
+        grid-template-columns: minmax(0, 1fr) 330px;
+        gap: 16px;
+    }
+
+    .progress, .bill {
+        padding: 22px;
+    }
+
+    .intro img {
+        width: 32%;
+        margin: 0;
+    }
+
+    .intro p {
+        font-size: 15px;
+    }
+
+    .steps li {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 940px) {
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .intro img {
+        width: 200px;
+        margin: -10px 2% 0 0;
+    }
+
+    .intro p {
+        max-width: 475px;
+    }
+
+    .bill {
+        display: grid;
+        grid-template-columns: 1fr 230px;
+        column-gap: 22px;
+    }
+
+    .bill div {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .bill p {
+        grid-column: 1;
+        margin: 0;
+    }
+
+    .bill a {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        align-self: center;
+        margin: 0;
+    }
+
+    .amount {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .pill {
+        font-size: 12px;
+        padding: 3px 9px;
+    }
+
+    .overview {
+        gap: 12px;
+    }
+
+    .progress, .bill {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .intro {
+        min-height: auto;
+        display: block;
+    }
+
+    .intro img {
+        position: absolute;
+        top: 15px;
+        right: 12px;
+        width: 25%;
+        margin: 0;
+    }
+
+    .intro h2 {
+        font-size: 20px;
+        max-width: 73%;
+        margin-bottom: 9px;
+    }
+
+    .intro p {
+        font-size: 14px;
+        line-height: 1.5;
+        max-width: none;
+    }
+
+    .intro b:not(:empty) {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .intro::before {
+        content: "";
+        float: right;
+        width: 26%;
+        height: 16vw;
+        max-height: 104px;
+    }
+
+    .steps {
+        margin-top: 22px;
+    }
+
+    .steps li {
+        font-size: clamp(10px, 2.8vw, 13px);
+        line-height: 1.3;
+    }
+
+    .steps li:not(:last-child) {
+        text-align: center;
+    }
+
+    .steps li:nth-child(1), .steps li:last-child {
+        flex: 0 0 20%;
+    }
+
+    .steps li:nth-child(3) {
+        flex: 1.2;
+    }
+
+    .steps li:not(:last-child)::after {
+        left: calc(50% + 9px);
+        right: -50%;
+        top: 8px;
+    }
+
+    .steps li:first-child::after {
+        right: -68%;
+    }
+
+    .steps li:nth-child(3)::after {
+        right: -30%;
+    }
+
+    .steps li span, .steps li:not(:last-child) span {
+        width: 18px;
+        height: 18px;
+        margin: 0 auto 8px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .steps li.now span {
+        border-width: 5px;
+    }
+
+    .bill {
+        display: flex;
+    }
+
+    .bill div {
+        justify-content: space-between;
+    }
+
+    .bill h2 {
+        font-size: 16px;
+    }
+
+    .amount {
+        margin: 4px 0;
+    }
+
+    .bill a {
+        margin-top: 15px;
+        align-self: stretch;
+    }
+}
+
+@media (max-width: 370px) {
+    .progress, .bill {
+        padding: 14px;
+    }
+
+    .steps li {
+        font-size: 9px;
+    }
+}

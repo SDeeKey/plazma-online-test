@@ -1,0 +1,15 @@
+.buyerFields {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px 20px;
+    font-size: 14px;
+}
+
+.buyerFields dt {
+    color: var(--muted);
+}
+
+.buyerFields dd {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}

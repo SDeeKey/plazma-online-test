@@ -1,0 +1,7 @@
+.codegraph/
+node_modules/
+.verification/
+.idea/
+dist/
+.DS_Store
+Thumbs.db

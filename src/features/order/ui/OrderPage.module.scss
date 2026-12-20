@@ -1,0 +1,22 @@
+@use './shared';
+
+.wrap {
+    @include shared.wrap;
+}
+
+.outline {
+    @include shared.outline;
+}
+
+.outline:hover {
+    @include shared.outline-hover;
+}
+
+.documentInvoice > a {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.currentOrder {
+    width: 100%;
+}

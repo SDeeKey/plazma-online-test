@@ -1,0 +1,63 @@
+@mixin wrap {
+    width: min(1200px, 92%);
+    margin-inline: auto;
+
+    @media (max-width: 1150px) {
+        width: 94%;
+    }
+
+    @media (max-width: 700px) {
+        width: calc(100% - 32px);
+    }
+
+    @media (max-width: 370px) {
+        width: calc(100% - 22px);
+    }
+}
+
+@mixin pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #e5eeff;
+    color: #1554df;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 30px;
+}
+
+@mixin card {
+    background: white;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 4px #14284d04;
+}
+
+@mixin chevron {
+    width: 16px;
+    color: var(--muted);
+    stroke-width: 2.2;
+}
+
+@mixin outline {
+    background: #fff;
+    border: 1px solid #d9e0eb;
+    border-radius: 10px;
+    padding: 0 15px;
+    min-height: 40px;
+    color: #46556c;
+    box-shadow: 0 1px 2px #1b315006;
+}
+
+@mixin outline-hover {
+    border-color: #aec6f9;
+}
+
+@mixin pill-marker {
+    content: "";
+    background: currentColor;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}

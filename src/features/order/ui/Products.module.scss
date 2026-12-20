@@ -1,0 +1,447 @@
+@use './shared';
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.outline {
+    @include shared.outline;
+}
+
+.outline:hover {
+    @include shared.outline-hover;
+}
+
+.toolbar, .summary {
+    display: flex;
+    align-items: center;
+}
+
+.summary {
+    justify-content: space-between;
+}
+
+.waiting {
+    @include shared.pill;
+}
+
+.waiting {
+    color: #a15a04;
+    background: #fff4db;
+}
+
+.card {
+    @include shared.card;
+}
+
+.goods {
+    margin-top: 22px;
+    overflow: hidden;
+}
+
+.toolbar {
+    padding: 22px 26px;
+    gap: 26px;
+}
+
+.filters {
+    display: flex;
+    gap: 5px;
+}
+
+.filters button {
+    color: #56647b;
+    border-radius: 9px;
+    padding: 8px 13px;
+    gap: 7px;
+    font-weight: 500;
+}
+
+.filters button:hover {
+    background: #f5f7fa;
+}
+
+.filters span {
+    color: #738299;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filters button[aria-pressed=true] {
+    background: var(--soft);
+    color: #1554df;
+    font-weight: 600;
+}
+
+.filters button[aria-pressed=true] span {
+    color: inherit;
+}
+
+.filters button:last-child span {
+    color: #9a5500;
+    background: #fff1cf;
+    border-radius: 6px;
+    padding: 0 6px;
+}
+
+.search {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    border: 1px solid #dce2ec;
+    border-radius: 9px;
+    padding: 9px 13px;
+    gap: 9px;
+    color: #78869b;
+    width: 240px;
+}
+
+.search input {
+    color: var(--ink);
+    border: none;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    font-size: 14px;
+    outline: none;
+    background: transparent;
+}
+
+.search input::placeholder {
+    color: #768399;
+}
+
+.search:focus-within {
+    border-color: var(--blue);
+}
+
+:where(.goods) table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+:where(.goods) col:first-child {
+    width: 5%;
+}
+
+:where(.goods) col:nth-child(2) {
+    width: 22%;
+}
+
+:where(.goods) col:nth-child(3) {
+    width: 26%;
+}
+
+:where(.goods) col:nth-child(4) {
+    width: 8%;
+}
+
+:where(.goods) col:nth-child(5), :where(.goods) col:nth-child(6) {
+    width: 11%;
+}
+
+:where(.goods) th, :where(.goods) td {
+    text-align: left;
+    padding: 19px 12px;
+    overflow-wrap: anywhere;
+    border-block: 1px solid var(--line);
+    vertical-align: top;
+}
+
+:where(.goods) th {
+    background: #f8f9fc;
+    color: #5e6e85;
+    font-size: 13px;
+    font-weight: 600;
+    padding-block: 13px;
+}
+
+:where(.goods) th:first-child, :where(.goods) td:first-child {
+    text-align: center;
+    color: #74829a;
+}
+
+:where(.goods) td:nth-child(2) {
+    color: #445269;
+}
+
+:where(.goods) td:nth-child(3) {
+    font-weight: 500;
+}
+
+:where(.goods) td:nth-child(6) {
+    font-weight: 650;
+}
+
+:where(.goods) td:last-child, :where(.goods) th:last-child {
+    padding-left: 3%;
+}
+
+:where(.goods) td:last-child {
+    position: relative;
+}
+
+:where(.goods) td:last-child svg {
+    position: absolute;
+    left: 6%;
+    width: 18px;
+    color: #718099;
+}
+
+:where(.goods) small {
+    display: block;
+    color: #6b7990;
+    font-size: 13px;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.waiting {
+    border-radius: 7px;
+    padding: 3px 8px;
+}
+
+.waiting svg {
+    width: 15px;
+    height: 15px;
+}
+
+:where(.goods) tbody tr:hover {
+    background: #fafcff;
+}
+
+.summary {
+    padding: 20px 26px;
+    color: var(--muted);
+}
+
+.summary strong {
+    font-size: 20px;
+    color: var(--ink);
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    border-bottom: 1px solid var(--line);
+}
+
+.empty p {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 1150px) {
+    .toolbar {
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .search {
+        width: 200px;
+    }
+
+    :where(.goods) td, :where(.goods) th {
+        padding-inline: 7px;
+    }
+
+    :where(.goods) td:last-child svg {
+        left: 4%;
+        width: 16px;
+    }
+}
+
+@media (max-width: 940px) {
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .filters {
+        order: 3;
+        width: 100%;
+    }
+
+    .goods {
+        background: transparent;
+        border: 0;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    :where(.goods) table, :where(.goods) tbody {
+        display: block;
+    }
+
+    :where(.goods) thead, :where(.goods) colgroup {
+        display: none;
+    }
+
+    :where(.goods) tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    :where(.goods) tr, .summary, .empty {
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+    }
+
+    :where(.goods) tbody tr {
+        position: relative;
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-content: start;
+    }
+
+    :where(.goods) td {
+        display: block;
+        border: none;
+        padding: 0;
+        font-size: 15px;
+    }
+
+    :where(.goods) td::before {
+        display: block;
+        content: attr(data-label);
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 400;
+        margin-bottom: 4px;
+    }
+
+    :where(.goods) td:first-child {
+        position: absolute;
+        right: 18px;
+        top: 17px;
+        font-size: 13px;
+    }
+
+    :where(.goods) td:first-child::before {
+        display: inline;
+        margin-right: 3px;
+    }
+
+    :where(.goods) td:nth-child(2), :where(.goods) td:nth-child(3), :where(.goods) td:last-child {
+        grid-column: 1 / -1;
+    }
+
+    :where(.goods) td:nth-child(2) {
+        margin-bottom: 12px;
+    }
+
+    :where(.goods) td:nth-child(3) {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    :where(.goods) td:nth-child(6) {
+        text-align: right;
+    }
+
+    :where(.goods) td:last-child {
+        padding: 13px 0 0;
+        font-size: 14px;
+    }
+
+    :where(.goods) td:last-child svg {
+        position: static;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
+    :where(.goods) td:last-child small {
+        display: inline;
+        font-size: inherit;
+        margin-left: 4px;
+    }
+
+    .summary {
+        margin-top: 12px;
+        padding: 18px;
+    }
+
+    .toolbar {
+        padding: 0 0 14px;
+    }
+
+    .search {
+        background: white;
+        width: 240px;
+    }
+
+    .filters {
+        gap: 0;
+    }
+
+    .filters button {
+        border-radius: 9px;
+    }
+
+    .filters button[aria-pressed=true] {
+        background: #e2ecff;
+    }
+}
+
+@media (max-width: 700px) {
+    .goods {
+        margin-top: 24px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .search input {
+        font-size: 16px;
+    }
+
+    .filters {
+        justify-content: space-between;
+    }
+
+    .filters button {
+        padding: 9px 8px;
+        font-size: 13px;
+        gap: 5px;
+    }
+
+    :where(.goods) tbody {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .summary strong {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 370px) {
+    .filters button {
+        font-size: 12px;
+        padding-inline: 5px;
+    }
+
+    :where(.goods) tbody tr {
+        padding: 14px;
+    }
+
+    :where(.goods) td {
+        font-size: 14px;
+    }
+}
